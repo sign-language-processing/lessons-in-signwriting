@@ -1,11 +1,14 @@
 import { useEffect, useRef } from "react";
 import { Sidebar } from "./components/Sidebar";
+import { ReadingBar } from "./components/ReadingBar";
 import { PracticeProvider } from "./components/PracticeContext";
 import { SymbolDialogProvider } from "./components/SymbolDialogContext";
 import { asset } from "./lib/asset";
 import { AUTHORING } from "./lib/devMode";
 import { setupHeadingAnchors } from "./lib/headingAnchors";
 import { setupImageCopy } from "./lib/imageCopy";
+import { useCurrentHeading } from "./lib/currentHeading";
+import { setupTocDrawer } from "./lib/tocDrawer";
 import { Ch1Introduction } from "./chapters/Ch1Introduction";
 import { Ch2Viewpoints } from "./chapters/Ch2Viewpoints";
 import { Ch3Hands } from "./chapters/Ch3Hands";
@@ -22,13 +25,23 @@ import { Ch13Dynamics } from "./chapters/Ch13Dynamics";
 import { Ch14Punctuation } from "./chapters/Ch14Punctuation";
 import { Ch15WritingSigns } from "./chapters/Ch15WritingSigns";
 import { Ch16Practice } from "./chapters/Ch16Practice";
+import { Ch17Handwriting } from "./chapters/Ch17Handwriting";
 
 export function App() {
-  const pageRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLElement>(null);
+  const here = useCurrentHeading();
 
   useEffect(() => {
-    if (pageRef.current) setupHeadingAnchors(pageRef.current);
+    if (!pageRef.current) return;
+    setupHeadingAnchors(pageRef.current);
+    // Section ids only exist from here on, so the browser could not follow a
+    // deep link on load. Skip when it has already restored a scroll position.
+    if (location.hash.length > 1 && scrollY === 0) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
   }, []);
+
+  useEffect(() => setupTocDrawer(), []);
 
   useEffect(() => {
     if (!AUTHORING) return;
@@ -38,25 +51,64 @@ export function App() {
   return (
     <PracticeProvider>
       <SymbolDialogProvider>
-        <Sidebar />
-        <div className="page" ref={pageRef}>
-          <Ch1Introduction />
-          <Ch2Viewpoints />
-          <Ch3Hands />
-          <Ch4Contact />
-          <Ch5FingerMovement />
-          <Ch6StraightMovement />
-          <Ch7CurvedMovement />
-          <Ch8AxialMovement />
-          <Ch9CircularMovement />
-          <Ch10Face />
-          <Ch11Head />
-          <Ch12Body />
-          <Ch13Dynamics />
-          <Ch14Punctuation />
-          <Ch15WritingSigns />
-          <Ch16Practice />
-        </div>
+        <a className="skip-link" href="#chapter-1" data-no-print>
+          Skip to content
+        </a>
+        <Sidebar currentId={here.chapter?.id} />
+        <main className="page" ref={pageRef}>
+          <ReadingBar here={here} />
+          <section className="chapter">
+            <Ch1Introduction />
+          </section>
+          <section className="chapter">
+            <Ch2Viewpoints />
+          </section>
+          <section className="chapter">
+            <Ch3Hands />
+          </section>
+          <section className="chapter">
+            <Ch4Contact />
+          </section>
+          <section className="chapter">
+            <Ch5FingerMovement />
+          </section>
+          <section className="chapter">
+            <Ch6StraightMovement />
+          </section>
+          <section className="chapter">
+            <Ch7CurvedMovement />
+          </section>
+          <section className="chapter">
+            <Ch8AxialMovement />
+          </section>
+          <section className="chapter">
+            <Ch9CircularMovement />
+          </section>
+          <section className="chapter">
+            <Ch10Face />
+          </section>
+          <section className="chapter">
+            <Ch11Head />
+          </section>
+          <section className="chapter">
+            <Ch12Body />
+          </section>
+          <section className="chapter">
+            <Ch13Dynamics />
+          </section>
+          <section className="chapter">
+            <Ch14Punctuation />
+          </section>
+          <section className="chapter">
+            <Ch15WritingSigns />
+          </section>
+          <section className="chapter">
+            <Ch16Practice />
+          </section>
+          <section className="chapter">
+            <Ch17Handwriting />
+          </section>
+        </main>
         {AUTHORING && (
           <aside className="pdf-debug" data-no-print aria-label="Source PDF (for debugging)">
             <iframe

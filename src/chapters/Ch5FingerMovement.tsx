@@ -6,10 +6,8 @@ import { FINGER_MOVEMENT_GAME } from "../lib/watchGames";
 import { asset } from "../lib/asset";
 
 const IMG = {
-  middleJointIntro:
-    "image_000220_f89f059dd8fbda11b21db38a59b3b85227b2f95101ec7c44dcfc386db3ec144e.png",
-  knuckleJointIntro:
-    "image_000221_3066073d4f241d224547259b54c0187b416b222f7029c740cedc88661b492733.png",
+  middleJointIntro: "/figures/ch5/ch5-middle-joint-squeeze-flick-diagram.png",
+  knuckleJointIntro: "/figures/ch5/ch5-knuckle-joint-hinge-trill-diagram.png",
 };
 
 export function Ch5FingerMovement() {
@@ -19,14 +17,20 @@ export function Ch5FingerMovement() {
       <p>There are two main types:</p>
       <Row>
         <Col>
-          <Figure src={IMG.middleJointIntro} />
+          <Figure
+            src={IMG.middleJointIntro}
+            alt="Diagram labelled Middle Joint Squeeze & Flick: a filled dot and a hollow dot above a hand with one finger bent at the middle joint"
+          />
           <p>
             <strong>Middle Joint — Squeeze &amp; Flick:</strong> Finger movements
             written with small dots.
           </p>
         </Col>
         <Col>
-          <Figure src={IMG.knuckleJointIntro} />
+          <Figure
+            src={IMG.knuckleJointIntro}
+            alt="Diagram labelled Knuckle Joint Hinge & Trill: two small V-shaped marks above a hand with one finger bending at the knuckle"
+          />
           <p>
             <strong>Knuckle Joint — Hinge &amp; Trill:</strong> Finger movements
             written with small arrows.
@@ -55,7 +59,10 @@ export function Ch5FingerMovement() {
           </p>
         </figure>
         <div className="seq-cell">
-          <img src={asset("/figures/finger/seq-closes.png")} alt="" />
+          <img
+            src={asset("/figures/finger/seq-closes.png")}
+            alt="SignWriting hand symbol with small arrows over each finger showing them closing one after another"
+          />
           <h3>Sequential Finger Movement That Closes</h3>
           <p className="seq-sub">From The Middle Joint</p>
           <p>…very specific finger-by-finger closing of the fingers…</p>

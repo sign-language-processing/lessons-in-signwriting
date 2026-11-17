@@ -49,7 +49,7 @@ function QuestionCell({ attempt }: { attempt: Attempt }) {
       />
     );
   if (questionType === "image")
-    return <img className="history-img" src={asset(question)} alt="" />;
+    return <img className="history-img" src={asset(question)} alt="Hand photo from the question" />;
   return <Cell value={question} />;
 }
 

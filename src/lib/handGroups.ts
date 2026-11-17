@@ -9,8 +9,6 @@ export type HandBase = {
 
 export type HandExample = {
   word: string;
-  /** Cropped textbook image (sign glyph + word). Legacy presentation. */
-  file?: string;
   /** Formal SignWriting string used to render a live <sgnw-sign>. */
   sign?: string;
   /** Video URL — shown on hover when paired with a `sign`. */

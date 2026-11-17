@@ -121,7 +121,7 @@ export function RootShapePractice() {
                   style={{ fontSize: 110 }}
                 ></sgnw-symbol>
               )}
-              {round.photo ? <img src={asset(round.photo)} alt="" /> : null}
+              {round.photo ? <img src={asset(round.photo)} alt="Photo of the handshape to identify" /> : null}
             </div>
 
             <div className="rootshape-options">

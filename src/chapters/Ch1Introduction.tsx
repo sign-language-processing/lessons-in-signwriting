@@ -1,19 +1,15 @@
 import { SgnwSign } from "../components/Sgnw";
 import { asset } from "../lib/asset";
 
-const VALERIE_IMG =
-  "image_000011_1738bb5aa2102114bff889f8c476e8e655ab9eb25cfa21890a469f23d56110ef.png";
+const VALERIE_IMG = "/figures/ch1/ch1-valerie-sutton-portrait.png";
 const VALERIE_SIGN = "𝠃𝤘𝥨񂇇𝣵𝤠񀕡𝤀𝤮񉨬𝣴𝥅񍝁𝣴𝣵񌏁𝣴𝣵";
-const ADAM_IMG =
-  "image_000016_8b33582f66ff71f5f93269139bb77797b3d9829fc91ab2b68f555b073d0016db_adam.png";
+const ADAM_IMG = "/figures/ch1/ch1-adam-frost-portrait.png";
 const ADAM_SIGN = "𝠀񆄢񆷦񆷢񎣡𝠃𝤛𝤛񎣡𝣱𝣲񆄢𝣬𝤆񆷢𝣢𝤆񆷦𝣩𝣺";
 const LUCINDA_IMG =
-  "image_000016_8b33582f66ff71f5f93269139bb77797b3d9829fc91ab2b68f555b073d0016db_lucinda.png";
-const KEVIN_IMG =
-  "image_000016_8b33582f66ff71f5f93269139bb77797b3d9829fc91ab2b68f555b073d0016db_kevin.png";
+  "/figures/ch1/ch1-lucinda-ogrady-batch-portrait.png";
+const KEVIN_IMG = "/figures/ch1/ch1-kevin-clark-portrait.png";
 const LUCINDA_SIGN = "𝠀񂣱񆉁񌏁񍝁𝠃𝤡𝤷񌏁𝣴𝣴񍝁𝣴𝣴񂣱𝤌𝤕񆉁𝤋𝤬";
 const KEVIN_SIGN = "𝠃𝤝𝥈񁠨𝣲𝤡񈩣𝤎𝤠񌏁𝣴𝣵񍝁𝣴𝣵";
-const ART = asset("/docling-out/sw0116-Lessons-SignWriting_artifacts");
 
 export function Ch1Introduction() {
   return (
@@ -30,7 +26,7 @@ export function Ch1Introduction() {
         Original content © 1990–2014 Valerie Sutton &amp; the Center for Sutton
         Movement Writing, Inc., licensed under{" "}
         <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
-        Interactive edition © 2026 Nagish Inc., also licensed under{" "}
+        Interactive edition © 2026 Rylo Inc., also licensed under{" "}
         <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
       </p>
       <p>The SignWriting System was first invented by Valerie Sutton in 1974.</p>
@@ -66,22 +62,25 @@ export function Ch1Introduction() {
       </p>
       <div className="contributors-grid">
         <figure className="contributor-portrait">
-          <img src={`${ART}/${VALERIE_IMG}`} alt="Valerie Sutton" />
+          <img src={asset(VALERIE_IMG)} alt="Photo of Valerie Sutton at her desk" />
           <SgnwSign sign={VALERIE_SIGN} video="/videos/names/valerie.mp4" />
           <figcaption>Valerie Sutton</figcaption>
         </figure>
         <figure className="contributor-portrait">
-          <img src={`${ART}/${ADAM_IMG}`} alt="Adam Frost" />
+          <img src={asset(ADAM_IMG)} alt="Photo of Adam Frost signing" />
           <SgnwSign sign={ADAM_SIGN} video="/videos/names/adam.mp4" />
           <figcaption>Adam Frost</figcaption>
         </figure>
         <figure className="contributor-portrait">
-          <img src={`${ART}/${LUCINDA_IMG}`} alt="Lucinda O'Grady Batch" />
+          <img
+            src={asset(LUCINDA_IMG)}
+            alt="Photo of Lucinda O'Grady Batch signing"
+          />
           <SgnwSign sign={LUCINDA_SIGN} />
           <figcaption>Lucinda O'Grady Batch</figcaption>
         </figure>
         <figure className="contributor-portrait">
-          <img src={`${ART}/${KEVIN_IMG}`} alt="Kevin Clark" />
+          <img src={asset(KEVIN_IMG)} alt="Photo of Kevin Clark signing" />
           <SgnwSign sign={KEVIN_SIGN} />
           <figcaption>Kevin Clark</figcaption>
         </figure>

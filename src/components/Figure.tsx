@@ -1,7 +1,6 @@
 import { type CSSProperties, type ReactNode } from "react";
 import { asset } from "../lib/asset";
-
-const ARTIFACTS = "docling-out/sw0116-Lessons-SignWriting_artifacts";
+import { imageSize } from "../lib/imageSize";
 
 export type FigureProps = {
   src: string;
@@ -26,9 +25,7 @@ export function Figure({
   imgStyle,
   overlay,
 }: FigureProps) {
-  const finalSrc = asset(
-    src.startsWith("http") || src.startsWith("/") ? src : `/${ARTIFACTS}/${src}`,
-  );
+  const finalSrc = asset(src);
 
   return (
     <figure style={style}>
@@ -38,7 +35,14 @@ export function Figure({
         </figcaption>
       )}
       <span className="img-wrap" style={wrapStyle}>
-        <img src={finalSrc} alt={alt ?? ""} style={imgStyle} />
+        <img
+          src={finalSrc}
+          alt={alt ?? ""}
+          style={imgStyle}
+          loading="lazy"
+          decoding="async"
+          {...imageSize(src)}
+        />
         {overlay}
       </span>
     </figure>

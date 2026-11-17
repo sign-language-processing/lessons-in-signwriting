@@ -1,7 +1,13 @@
 html {
+  --bar-h: 2.75rem;
   background-color: #f5f5f5;
   font-family: Arial, sans-serif;
   line-height: 1.6;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Anchors and focused controls land below the sticky reading bar. */
+  scroll-padding-block-start: calc(var(--bar-h) + 0.5rem);
 }
 body {
   margin: 0;
@@ -21,15 +27,112 @@ body {
   }
 }
 .page {
+  --page-pad: 2rem;
   background-color: white;
-  padding: 2rem;
+  padding: var(--page-pad);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   min-inline-size: 0;
 }
-.toc-sidebar {
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 30;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+.skip-link:not(:focus-visible) {
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Sticky "where am I" bar: current chapter + section, and the menu button on
+   narrow screens. */
+.reading-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  margin: calc(-1 * var(--page-pad)) calc(-1 * var(--page-pad)) 1rem;
+  container-type: scroll-state;
+  container-name: reading-bar;
+}
+.reading-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--bar-h);
+  padding-inline: max(var(--page-pad), env(safe-area-inset-left))
+    max(var(--page-pad), env(safe-area-inset-right));
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid #eee;
+  font-size: 0.9rem;
+  transition: box-shadow 0.2s;
+}
+@container reading-bar scroll-state(stuck: top) {
+  .reading-bar__inner {
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  }
+}
+.reading-bar__trail {
+  display: flex;
+  min-inline-size: 0;
+  margin: 0;
+}
+.reading-bar__trail > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+.reading-bar__trail > a:hover {
+  text-decoration: underline;
+}
+.reading-bar__chapter {
+  flex: 0 3 auto;
+  font-weight: 600;
+}
+.reading-bar__section {
+  flex: 0 1 auto;
+  color: #555;
+}
+.reading-bar__section sgnw-symbol {
+  vertical-align: middle;
+  margin-inline-end: 0.35em;
+}
+.reading-bar__section::before {
+  content: "›" / "";
+  margin-inline: 0.5em;
+  color: #999;
+}
+.reading-bar__menu,
+.toc-close {
+  display: none;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toc-drawer {
   position: sticky;
   inset-block-start: 2rem;
   align-self: start;
+}
+.toc-sidebar {
   max-block-size: calc(100dvh - 4rem);
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -37,8 +140,13 @@ body {
   background-color: white;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
+.toc-sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .toc-sidebar h2 {
-  margin-top: 0;
+  margin-block: 0 0.5em;
   font-size: 1.1em;
 }
 .toc-sidebar ol.toc {
@@ -47,6 +155,11 @@ body {
 }
 .toc-sidebar ol.toc li {
   margin-block: 0.25em;
+}
+.toc-sidebar ol.toc a[aria-current="true"] {
+  font-weight: 700;
+  color: #111;
+  text-decoration-thickness: 2px;
 }
 
 .toc-translate {
@@ -107,9 +220,103 @@ body {
     grid-template-columns: minmax(0, 1fr);
     padding: 0;
   }
-  .toc-sidebar {
-    position: static;
+  .page {
+    --page-pad: 1rem;
+  }
+  .reading-bar__inner {
+    padding-inline-start: max(0.25rem, env(safe-area-inset-left));
+  }
+  .reading-bar__menu,
+  .toc-close {
+    display: grid;
+  }
+  .toc-sidebar ol.toc a {
+    display: block;
+    padding-block: 0.5em;
+  }
+
+  /* The sidebar becomes a top-layer drawer (see lib/tocDrawer.ts). Open and
+     closed are the two scroll-snap stops of the scroller, so swiping the sheet
+     away is native scrolling. */
+  .toc-drawer {
+    --drawer-width: min(20em, 80dvw, 100dvw - 24px);
+    --drawer-backdrop: 0;
+    position: fixed;
+    inset: 0;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: none;
     max-block-size: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  /* Before the script adds [popover], and whenever the drawer is closed. */
+  .toc-drawer:not(:popover-open) {
+    display: none;
+  }
+  .toc-drawer::backdrop {
+    background: #000;
+    opacity: calc(var(--drawer-backdrop) / 2);
+  }
+  .toc-drawer__scroller {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--drawer-width) 100%;
+    overflow-x: scroll;
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .toc-drawer__scroller::after {
+    content: "";
+    scroll-snap-align: end;
+    scroll-initial-target: nearest;
+  }
+  .toc-sidebar {
+    /* svh, so the sheet doesn't jump when mobile browser chrome resizes. */
+    block-size: 100svh;
+    max-block-size: none;
+    box-sizing: border-box;
+    padding-inline-start: max(1rem, env(safe-area-inset-left));
+    scroll-snap-align: start;
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toc-drawer__scroller {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Gated: without animation-timeline the keyframes' 0% would pin the
+     backdrop opaque; tocDrawer.ts drives --drawer-backdrop instead. */
+  @supports (animation-timeline: scroll()) {
+    .toc-drawer {
+      timeline-scope: --toc-drawer-fade;
+      animation: toc-drawer-backdrop linear both;
+      animation-timeline: --toc-drawer-fade;
+    }
+    .toc-drawer__scroller {
+      scroll-timeline: --toc-drawer-fade x;
+    }
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+  @keyframes toc-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
   }
 }
 h1,
@@ -122,8 +329,31 @@ h6 {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
 }
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+.page {
+  overflow-wrap: break-word;
+}
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+button,
+summary,
+select {
+  touch-action: manipulation;
+}
 h1 {
-  font-size: 2em;
+  font-size: clamp(1.5rem, 1rem + 3vw, 2rem);
   border-bottom: 1px solid #eee;
   padding-bottom: 0.3em;
 }
@@ -257,7 +487,7 @@ fsw-symbol {
   flex-direction: column;
   gap: 0.35em;
   position: sticky;
-  top: 1em;
+  top: calc(var(--bar-h) + 1em);
 }
 .hand-groups-menu__label {
   display: flex;
@@ -1295,7 +1525,7 @@ fsw-symbol {
 }
 .signspace-scrolly__viewer {
   position: sticky;
-  top: 1.5rem;
+  top: calc(var(--bar-h) + 1rem);
 }
 .signspace-scrolly__viewer .scene3d {
   margin: 0;
@@ -2197,7 +2427,7 @@ fsw-symbol {
 }
 .write-guide__sticky {
   position: sticky;
-  top: 1.5em;
+  top: calc(var(--bar-h) + 1em);
   align-self: start;
 }
 @media (max-width: 700px) {
@@ -2408,6 +2638,10 @@ button.face-tile:focus-visible {
   min-height: 4rem;
   margin-top: 0.75rem;
 }
+/* A mouthed word is one unbreakable sign, often wider than a phone. */
+.speechwriting-out > sgnw-sign {
+  flex: none;
+}
 .speechwriting-out__pending {
   color: #64748b;
   font-style: italic;
@@ -2423,13 +2657,11 @@ button.face-tile:focus-visible {
 }
 .speechwriting-examples figure {
   margin: 0;
+  max-inline-size: 100%;
 }
 .speechwriting-examples figcaption {
   font-size: 0.9rem;
   color: #475569;
-}
-.speechwriting-table-wrap {
-  overflow-x: auto;
 }
 .speechwriting-table td:first-child {
   white-space: nowrap;
@@ -2443,4 +2675,169 @@ button.face-tile:focus-visible {
 .speechwriting-source {
   font-size: 0.85rem;
   color: #475569;
+}
+
+/* Horizontally scrollable region whose edges fade while there is more to
+   scroll to. The fade is an enhancement; the native scrollbar stays. */
+.scroll-x {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  overscroll-behavior-x: contain;
+}
+@supports (animation-timeline: scroll()) {
+  @property --fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  @property --fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  .scroll-x {
+    --fade-size: 2rem;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      scroll-x-fade-start linear both,
+      scroll-x-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+  @keyframes scroll-x-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+  @keyframes scroll-x-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
+  }
+}
+@media print {
+  .scroll-x {
+    overflow: visible;
+    mask: none;
+  }
+}
+
+/* On paper a video is just its title and a link to watch it. */
+.yt-print-link {
+  display: none;
+}
+@media print {
+  .yt-print-link {
+    display: inline;
+  }
+}
+
+.handwriting-rules {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.5em;
+}
+.handwriting-rule {
+  display: grid;
+  grid-template-columns: 3rem auto minmax(3rem, auto) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+.handwriting-rule p {
+  margin: 0;
+}
+.handwriting-rule__arrow {
+  color: #999;
+}
+.handwriting-rule__drawn {
+  display: flex;
+  gap: 0.5rem;
+}
+.handwriting-rule__pencil {
+  fill: none;
+  stroke: #222;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 560px) {
+  .handwriting-rule {
+    grid-template-columns: 3rem auto 1fr;
+  }
+  .handwriting-rule p {
+    grid-column: 1 / -1;
+  }
+}
+.handwriting-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+.handwriting-samples figure {
+  margin: 0;
+}
+.grapheme-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--grapheme);
+  border-radius: 3px;
+}
+.grapheme-box > span {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: -2px;
+  padding: 0 4px;
+  background: var(--grapheme);
+  color: white;
+  font: 600 10px/1.5 ui-monospace, monospace;
+}
+.grapheme-tag {
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  background: var(--grapheme);
+  color: white;
+}
+.grapheme-box--HEAD {
+  --grapheme: #7c3aed;
+}
+.grapheme-box--HAND {
+  --grapheme: #1d4ed8;
+}
+.grapheme-box--DIAC {
+  --grapheme: #b45309;
+}
+.grapheme-box--ARRO {
+  --grapheme: #b91c1c;
+}
+.grapheme-box--STEM {
+  --grapheme: #047857;
+}
+.grapheme-box--ARC {
+  --grapheme: #0e7490;
+}
+.grapheme-classes {
+  list-style: none;
+  padding: 0;
+}
+.grapheme-classes li {
+  margin-block: 0.4em;
+}
+.lesson-plan li {
+  margin-block: 0.5em;
+}
+.handwriting-credit {
+  font-size: 0.85rem;
+  color: #475569;
+}
+@media print {
+  .grapheme-box,
+  .grapheme-tag {
+    print-color-adjust: exact;
+  }
 }

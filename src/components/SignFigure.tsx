@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { figures as FIGURES } from "../content/figures";
 import { asset } from "../lib/asset";
+import { imageSize } from "../lib/imageSize";
 import { AUTHORING } from "../lib/devMode";
 import { SgnwSign } from "./Sgnw";
 
@@ -54,7 +55,14 @@ export function SignFigure({ slug }: SignFigureProps) {
   return (
     <figure className="sign-figure">
       {fig.illustration && (
-        <img className="sign-figure__illustration" src={asset(fig.illustration)} alt="" />
+        <img
+          className="sign-figure__illustration"
+          src={asset(fig.illustration)}
+          alt={`Illustration of the sign ${fig.word}`}
+          loading="lazy"
+          decoding="async"
+          {...imageSize(fig.illustration)}
+        />
       )}
       {confirmed ? (
         <span className="sign-figure__sign">
@@ -72,7 +80,7 @@ export function SignFigure({ slug }: SignFigureProps) {
           onBlur={matched ? closePopover : undefined}
           tabIndex={matched ? 0 : undefined}
         >
-          <img src={asset(fig.sign)} alt={fig.word} />
+          <img src={asset(fig.sign)} alt={fig.word} loading="lazy" decoding="async" {...imageSize(fig.sign)} />
           {matched && placement !== "hidden" && (
             <span
               className="sign-figure__popover"

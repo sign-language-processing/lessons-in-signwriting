@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { asset } from "../lib/asset";
-import { handImageFor } from "../lib/handImage";
+import { handImageFor, handshapeLabel } from "../lib/handImage";
 import { SgnwSymbol } from "./Sgnw";
 
 const SYMBOLS = ["񀙑", "񀥑", "񀦱", "񁟱", "񁡑"];
@@ -19,7 +19,11 @@ export function FingerDirectionGrid() {
         return (
           <Fragment key={symbol}>
             <SgnwSymbol symbol={symbol} size={56} />
-            {img ? <img src={asset(img)} alt="" /> : <span />}
+            {img ? (
+              <img src={asset(img)} alt={`Photo of the ${handshapeLabel(symbol)}`} />
+            ) : (
+              <span />
+            )}
             <SgnwSymbol symbol={rotate45(symbol)} size={56} />
           </Fragment>
         );

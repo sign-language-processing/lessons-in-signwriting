@@ -162,7 +162,7 @@ export function HandOrientationPractice({
         </div>
 
         <div className="practice-column">
-          {round.order.map((fill) => {
+          {round.order.map((fill, i) => {
             const pair = round.pairs[fill]!;
             return (
               <button
@@ -173,7 +173,7 @@ export function HandOrientationPractice({
                 disabled={matched.has(fill) || Boolean(wrong)}
                 onClick={() => tap("photo", fill)}
               >
-                <img src={asset(pair.photo)} alt="" />
+                <img src={asset(pair.photo)} alt={`Hand photo ${i + 1}`} />
               </button>
             );
           })}

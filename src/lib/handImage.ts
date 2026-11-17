@@ -1,4 +1,5 @@
 import { convert } from "@sutton-signwriting/core";
+import { baseSymbolName } from "./baseSymbolNames";
 
 const HAND_PHOTOS_PER_BASE = 6;
 
@@ -97,4 +98,11 @@ export function fillVariants(
     const variantKey = `S${base}${fill}${rot}`;
     return { key: variantKey, swu: convert.key2swu(variantKey) };
   });
+}
+
+/** Alt-text label for a hand symbol, e.g. "Five Fingers Spread handshape". */
+export function handshapeLabel(symbol: string): string {
+  const key = symbolToKey(symbol);
+  const name = key ? baseSymbolName(key) : undefined;
+  return name ? `${name} handshape` : "hand";
 }

@@ -89,14 +89,26 @@ export function Ch6StraightMovement() {
         <Col>
           <h2>Wall Plane</h2>
           <p>The Wall Plane is parallel with the front wall.</p>
-          <Figure src={fig("ch6-wall-kevin-1")} />
-          <Figure src={fig("ch6-wall-kevin-2")} />
+          <Figure
+            src={fig("ch6-wall-kevin-1")}
+            alt="Photo of Kevin Clark with one flat hand at his forehead and the other at his chest, both parallel with the front wall"
+          />
+          <Figure
+            src={fig("ch6-wall-kevin-2")}
+            alt="Photo of Kevin Clark lifting his flat hand away from his forehead, still parallel with the front wall"
+          />
         </Col>
         <Col>
           <h2>Floor Plane</h2>
           <p>The Floor Plane is parallel with the floor.</p>
-          <Figure src={fig("ch6-floor-cindy-1")} />
-          <Figure src={fig("ch6-floor-cindy-2")} />
+          <Figure
+            src={fig("ch6-floor-cindy-1")}
+            alt="Photo of Lucinda O'Grady Batch holding both flat hands palm down in front of her, parallel with the floor"
+          />
+          <Figure
+            src={fig("ch6-floor-cindy-2")}
+            alt="Photo of Lucinda O'Grady Batch moving one flat hand out to the side, parallel with the floor"
+          />
         </Col>
       </Row>
 
@@ -130,7 +142,10 @@ export function Ch6StraightMovement() {
         point of view, so it is most correct looking at this from the back.
       </p>
       <div className="print-only">
-        <Figure src={fig("ch6-up-down-rose")} />
+        <Figure
+          src={fig("ch6-up-down-rose")}
+          alt="Diagram of double-stemmed arrows around a figure seen from the front, pointing Up, Up Diagonal, Down Diagonal and Down"
+        />
       </div>
       <div className="screen-only">
         <WallPlaneArrows3D />
@@ -143,8 +158,14 @@ export function Ch6StraightMovement() {
         dark arrowhead; movement with the left hand uses a light arrowhead.
       </p>
       <div className="print-only">
-        <Figure src={fig("ch6-forward-rose")} />
-        <Figure src={fig("ch6-back-rose")} />
+        <Figure
+          src={fig("ch6-forward-rose")}
+          alt="Diagram of single-stemmed arrows above a figure seen from overhead, pointing Forward and Forward Diagonal"
+        />
+        <Figure
+          src={fig("ch6-back-rose")}
+          alt="Diagram of single-stemmed arrows above a figure seen from overhead, pointing Back and Back Diagonal"
+        />
       </div>
       <div className="screen-only">
         <FloorPlaneArrows3D />
@@ -157,7 +178,10 @@ export function Ch6StraightMovement() {
         View. It can be written with either double-stemmed or single-stemmed
         arrows.
       </p>
-      <Figure src={fig("ch6-side")} />
+      <Figure
+        src={fig("ch6-side")}
+        alt="Diagram of side-to-side arrows: double-stemmed beside a figure in Front View, single-stemmed beside a figure in Top View"
+      />
 
 
       <Row stretch>
@@ -240,14 +264,20 @@ export function Ch6StraightMovement() {
             Imagine a rocketship that travels straight up. Up Movement is
             written with double-stemmed arrows.
           </p>
-          <Figure src={fig("ch6-rocketship")} />
+          <Figure
+            src={fig("ch6-rocketship")}
+            alt="Illustration of a rocket lifting off beside a double-stemmed arrow pointing up"
+          />
         </Col>
         <Col>
           <p>
             Imagine driving a car. Think of the line in the center of the road.
             Forward Movement is written with single-stemmed arrows.
           </p>
-          <Figure src={fig("ch6-car")} />
+          <Figure
+            src={fig("ch6-car")}
+            alt="Illustration of a driver's view of the road, with single-stemmed arrows pointing forward along the center line"
+          />
         </Col>
       </Row>
 
@@ -259,13 +289,19 @@ export function Ch6StraightMovement() {
             starts low at your feet and extends up towards the front wall. It is
             both forward and up.
           </p>
-          <Figure src={fig("ch6-diagonal-plane")} />
+          <Figure
+            src={fig("ch6-diagonal-plane")}
+            alt="Drawing of a room with a dashed plane sloping from the floor up towards the front wall"
+          />
           <h2>Forward or Back Diagonal</h2>
           <p>
             A horizontal bar means away from your chest. A dot means towards
             your chest.
           </p>
-          <Figure src={fig("ch6-forward-back-diagonal")} />
+          <Figure
+            src={fig("ch6-forward-back-diagonal")}
+            alt="Drawing of the diagonal plane with arrows crossed by a bar pointing away, and arrows marked with a dot pointing towards the chest"
+          />
         </div>
         <div className="signspace-section__viewer">
           <DiagonalPlane3D />
@@ -283,7 +319,10 @@ export function Ch6StraightMovement() {
             Up-Forward-Diagonal-Movement is written with a double-stemmed arrow.
             A horizontal line, representing the horizon, crosses the stemline.
           </p>
-          <Figure src={fig("ch6-up-forward")} />
+          <Figure
+            src={fig("ch6-up-forward")}
+            alt="Illustration of an airplane taking off above a double-stemmed up arrow crossed by a horizontal bar"
+          />
         </Col>
         <Col className="col--divided">
           <h2>
@@ -295,7 +334,10 @@ export function Ch6StraightMovement() {
             dark dot is written on the stem of the arrow. The dot represents the
             nose of the plane as it is coming towards you.
           </p>
-          <Figure src={fig("ch6-down-back")} />
+          <Figure
+            src={fig("ch6-down-back")}
+            alt="Illustration of an airplane approaching head-on above a double-stemmed down arrow with a dark dot on its stem"
+          />
         </Col>
       </Row>
 

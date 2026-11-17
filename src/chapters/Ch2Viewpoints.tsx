@@ -12,30 +12,18 @@ const FEEL_LEFT_SIGN = "𝠃𝤘𝤘񆉁𝣞𝣷񃃙𝣤𝤆񎁡𝣴𝣵";
 const FEEL_RIGHT_SIGN = "𝠃𝤮𝤘񆉁𝤘𝣷񃃑𝤑𝤆񎁑𝣴𝣵";
 
 const IMG = {
-  expressive:
-    "image_000055_e6943d6a07baa376b278a7709c12a5fb4b7e20e1dd21a6b026655d019c3600c4.png",
-  receptive:
-    "image_000054_6acd93443c23083ad25d9808eeff555ee1c9127f638788eb9e6b4fc54ab6c1df.png",
-  perspective1:
-    "image_000061_09c0070c414db0fb0342cf85d9320b847264b4950425165c7dd3c383c236607d.png",
-  perspective2:
-    "image_000062_1f737881e77f2ab01df3de09be9cd5fdca012d703ee2c60a6cc00480e3cfc283.png",
-  sideHand:
-    "image_000063_91b54d4c1e30d2cf6040ea94b46ae76af18b4bfa4b3c007992efc9c6e1bde355.png",
-  backHand:
-    "image_000064_a4dc22a51134d73c58e6c44aac8e4cb5d156498ac0a1a9471bd67214eac06b07.png",
-  headDrawingLeft:
-    "image_000065_0ecec8d0acb8bb38f529cc800fdfd1070cbdf2901826b8fbc29b8e5950666052_head.png",
-  headDrawingRight:
-    "image_000065_0ecec8d0acb8bb38f529cc800fdfd1070cbdf2901826b8fbc29b8e5950666052_head_mirror.png",
-  knowLeftFaceFace:
-    "image_000067_63c9b023e4ecefdd047168eefcfb9882a5c0d27bc2216aeed7bdf7a9bd1552bb_face.png",
-  knowLeftFaceHead:
-    "image_000067_63c9b023e4ecefdd047168eefcfb9882a5c0d27bc2216aeed7bdf7a9bd1552bb_head.png",
-  facePersonLeft:
-    "image_000069_4d813a07ecb7130e71472f18655d8fe07ae960226ea0ad790f474044559e2c2c_kevin.png",
-  facePersonRight:
-    "image_000069_4d813a07ecb7130e71472f18655d8fe07ae960226ea0ad790f474044559e2c2c_lucinda.png",
+  expressive: "/figures/ch2/ch2-expressive-viewpoint-drawing.png",
+  receptive: "/figures/ch2/ch2-receptive-viewpoint-drawing.png",
+  perspective1: "/figures/ch2/ch2-palm-of-hand-from-behind-drawing.png",
+  perspective2: "/figures/ch2/ch2-palm-of-hand-signer-photo.png",
+  sideHand: "/figures/ch2/ch2-side-of-hand-from-behind-drawing.png",
+  backHand: "/figures/ch2/ch2-back-of-hand-from-behind-drawing.png",
+  headDrawingLeft: "/figures/ch2/ch2-know-left-side-of-head-drawing.png",
+  headDrawingRight: "/figures/ch2/ch2-know-right-side-of-head-drawing.png",
+  knowLeftFaceFace: "/figures/ch2/ch2-side-of-face-see-through-face-drawing.png",
+  knowLeftFaceHead: "/figures/ch2/ch2-side-of-face-head-from-behind-drawing.png",
+  facePersonLeft: "/figures/ch2/ch2-know-on-cheek-kevin-photo.png",
+  facePersonRight: "/figures/ch2/ch2-know-on-cheek-lucinda-photo.png",
 };
 
 const OVERLAY_STYLE: React.CSSProperties = {
@@ -44,8 +32,6 @@ const OVERLAY_STYLE: React.CSSProperties = {
   right: "1%",
 };
 const OVERLAY_SIZE = 150;
-
-const ART = asset("/docling-out/sw0116-Lessons-SignWriting_artifacts");
 
 /** Head drawing with the asymmetric face overlaid in the empty top corner. */
 function FaceOverHead({ mirror }: { mirror: boolean }) {
@@ -71,8 +57,8 @@ function FaceOverHead({ mirror }: { mirror: boolean }) {
         }}
       >
         <img
-          src={`${ART}/${IMG.knowLeftFaceHead}`}
-          alt=""
+          src={asset(IMG.knowLeftFaceHead)}
+          alt={`Drawing of a head seen from behind, with a hand touching the ${mirror ? "right" : "left"} cheek`}
           style={{
             display: "block",
             width: "94%",
@@ -81,8 +67,8 @@ function FaceOverHead({ mirror }: { mirror: boolean }) {
           }}
         />
         <img
-          src={`${ART}/${IMG.knowLeftFaceFace}`}
-          alt=""
+          src={asset(IMG.knowLeftFaceFace)}
+          alt="Drawing of the signer's face, as if seen through the back of the head"
           style={{
             position: "absolute",
             insetBlockStart: "0%",
@@ -149,7 +135,10 @@ export function Ch2Viewpoints() {
             to record signs the way they see them as they sign. It has been the
             standard ever since.
           </p>
-          <Figure src={IMG.expressive} style={{ marginTop: "auto" }} />
+          <Figure
+            src={IMG.expressive}
+            alt="Drawing of two signers seen from behind the nearer one, who sees the palm of her own raised hand"
+            style={{ marginTop: "auto" }} />
         </Col>
         <Col>
           <h3>Receptive Viewpoint</h3>
@@ -161,7 +150,10 @@ export function Ch2Viewpoints() {
           <p>
             This was SignWriting's original standard, used from 1974 until 1984.
           </p>
-          <Figure src={IMG.receptive} style={{ marginTop: "auto" }} />
+          <Figure
+            src={IMG.receptive}
+            alt="Drawing of an observer, seen from behind, watching a signer who faces her with his palm held out"
+            style={{ marginTop: "auto" }} />
         </Col>
       </Row>
 
@@ -201,11 +193,15 @@ export function Ch2Viewpoints() {
       <Row>
         <Figure
           src={IMG.perspective1}
+          alt="Drawing of a signer seen from behind, holding up her right hand with the palm facing her"
           overlay={
             <SgnwSymbol symbol="񂇁" size={OVERLAY_SIZE} style={OVERLAY_STYLE} />
           }
         />
-        <Figure src={IMG.perspective2} />
+        <Figure
+          src={IMG.perspective2}
+          alt="Photo of a signer looking at the palm of her own raised hand"
+        />
       </Row>
 
       <Row stretch>
@@ -221,6 +217,7 @@ export function Ch2Viewpoints() {
           </p>
           <Figure
             src={IMG.sideHand}
+            alt="Drawing of a signer seen from behind, holding up her right hand so she sees its side"
             style={{ marginTop: "auto" }}
             overlay={
               <SgnwSymbol symbol="񂇑" size={OVERLAY_SIZE} style={OVERLAY_STYLE} />
@@ -239,6 +236,7 @@ export function Ch2Viewpoints() {
           </p>
           <Figure
             src={IMG.backHand}
+            alt="Drawing of a signer seen from behind, holding up her right hand so she sees the back of it"
             style={{ marginTop: "auto" }}
             overlay={
               <SgnwSymbol symbol="񂇡" size={OVERLAY_SIZE} style={OVERLAY_STYLE} />
@@ -263,12 +261,18 @@ export function Ch2Viewpoints() {
             video="/videos/know/know.mp4"
             videoMirror
           />
-          <Figure src={IMG.headDrawingLeft} />
+          <Figure
+            src={IMG.headDrawingLeft}
+            alt="Drawing of a head seen from behind, with the fingertips of a flat hand touching its left side"
+          />
         </Col>
         <Col>
           <h3>Right Side of Head</h3>
           <SgnwSign sign={KNOW_RIGHT_SIGN} video="/videos/know/know.mp4" />
-          <Figure src={IMG.headDrawingRight} />
+          <Figure
+            src={IMG.headDrawingRight}
+            alt="Drawing of a head seen from behind, with the fingertips of a flat hand touching its right side"
+          />
         </Col>
       </Row>
 
@@ -285,6 +289,7 @@ export function Ch2Viewpoints() {
           <FaceOverHead mirror={false} />
           <Figure
             src={IMG.facePersonLeft}
+            alt="Photo of Kevin Clark touching his fingertips to his cheek, mirrored to show the left side"
             imgStyle={{ transform: "scaleX(-1)" }}
           />
         </Col>
@@ -292,7 +297,10 @@ export function Ch2Viewpoints() {
           <h3>Right Side of Face</h3>
           <SgnwSign sign={FEEL_RIGHT_SIGN} />
           <FaceOverHead mirror={true} />
-          <Figure src={IMG.facePersonRight} />
+          <Figure
+            src={IMG.facePersonRight}
+            alt="Photo of Lucinda O'Grady Batch touching her fingertips to her right cheek"
+          />
         </Col>
       </Row>
     </>

@@ -61,7 +61,10 @@ export function Ch14Punctuation() {
       <dl className="punct-list">
         {PUNCTUATION.map((entry) => (
           <div className="punct-list__row" key={entry.slug}>
-            <Figure src={`/figures/ch14/${entry.slug}.png`} />
+            <Figure
+              src={`/figures/ch14/${entry.slug}.png`}
+              alt={`SignWriting punctuation symbol for ${entry.term}`}
+            />
             <div className="punct-list__body">
               <dt>{entry.term}</dt>
               <dd>
@@ -102,7 +105,10 @@ export function Ch14Punctuation() {
             or relaxed sentences.
           </p>
         </div>
-        <Figure src="/figures/ch14/ch14-dynamics-chart.png" />
+        <Figure
+          src="/figures/ch14/ch14-dynamics-chart.png"
+          alt="Chart of horizontal and vertical Punctuation Symbols, each shown with a fast, slow or tense Dynamics Symbol placed beside it"
+        />
       </div>
 
       <h2>Reading Examples</h2>
@@ -114,16 +120,19 @@ export function Ch14Punctuation() {
 
       <Figure
         src="/figures/ch14/ch14-asl-perspective.png"
+        alt="An annotated vertical SignWriting column of the ASL sentence translated below"
         caption="English Translation: Writing ASL from the Deaf perspective."
       />
 
       <Figure
         src="/figures/ch14/ch14-where-house.png"
+        alt="An annotated vertical SignWriting column of the ASL question translated below"
         caption="English Translation: Where is the house?"
       />
 
       <Figure
         src="/figures/ch14/ch14-goldilocks.png"
+        alt="An annotated vertical SignWriting column of the Goldilocks passage translated below"
         caption="English Translation: Baby Bear asks “Who are you?” Goldilocks saw the bears, became frightened, shot out of the house, and ran all the way home."
       />
 

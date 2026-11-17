@@ -126,7 +126,7 @@ function TryIt() {
         <button type="submit">Write it</button>
       </form>
       {asked && (
-        <div className="speechwriting-out">
+        <div className="speechwriting-out scroll-x" tabIndex={0} role="group" aria-label="SpeechWriting result">
           <MouthedWord
             key={`${asked.lang}|${asked.text}`}
             text={asked.text}
@@ -163,7 +163,7 @@ export function SpeechWriting() {
       <div className="speechwriting-examples">
         {EXAMPLES.map((ex) => (
           <figure key={`${ex.lang}|${ex.text}`}>
-            <div className="speechwriting-out">
+            <div className="speechwriting-out scroll-x" tabIndex={0} role="group" aria-label="SpeechWriting result">
               <MouthedWord text={ex.text} lang={ex.lang} />
             </div>
             <figcaption>{ex.text}</figcaption>
@@ -177,7 +177,7 @@ export function SpeechWriting() {
         Wöhrmann&rsquo;s charts. The spellings are German, but the sounds are
         IPA, so the table reads for any spoken language.
       </p>
-      <div className="speechwriting-table-wrap">
+      <div className="scroll-x" tabIndex={0} role="region" aria-label="SpeechWriting symbols">
         <table className="speechwriting-table">
           <thead>
             <tr>

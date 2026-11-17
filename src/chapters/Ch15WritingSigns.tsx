@@ -235,10 +235,16 @@ export function Ch15WritingSigns() {
         {[1, 2, 3, 4, 5].map((n) => (
           <Fragment key={n}>
             <div className="correct-grid__cell">
-              <img src={asset(`${D}/ch15-grid-correct-${n}.png`)} alt="" />
+              <img
+                src={asset(`${D}/ch15-grid-correct-${n}.png`)}
+                alt={`Correct symbol placement, example ${n}`}
+              />
             </div>
             <div className="correct-grid__cell">
-              <img src={asset(`${D}/ch15-grid-incorrect-${n}.png`)} alt="" />
+              <img
+                src={asset(`${D}/ch15-grid-incorrect-${n}.png`)}
+                alt={`Incorrect symbol placement, example ${n}`}
+              />
             </div>
           </Fragment>
         ))}

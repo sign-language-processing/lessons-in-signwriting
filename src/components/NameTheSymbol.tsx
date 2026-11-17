@@ -71,7 +71,7 @@ export function NameTheSymbol({ game }: { game: NameGame }) {
                   style={{ fontSize: 110 }}
                 ></sgnw-symbol>
               )}
-              {round.item.image && <img src={asset(round.item.image)} alt="" />}
+              {round.item.image && <img src={asset(round.item.image)} alt="Symbol to name" />}
             </div>
 
             <div className="rootshape-options">

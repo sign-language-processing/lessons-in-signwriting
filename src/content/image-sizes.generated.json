@@ -1,0 +1,1110 @@
+{
+ "/figures/ch1/ch1-adam-frost-portrait.png": [
+  309,
+  247
+ ],
+ "/figures/ch1/ch1-kevin-clark-portrait.png": [
+  309,
+  246
+ ],
+ "/figures/ch1/ch1-lucinda-ogrady-batch-portrait.png": [
+  309,
+  246
+ ],
+ "/figures/ch1/ch1-valerie-sutton-portrait.png": [
+  502,
+  372
+ ],
+ "/figures/ch13/ch13-bed-center.png": [
+  73,
+  263
+ ],
+ "/figures/ch13/ch13-bed-left.png": [
+  108,
+  263
+ ],
+ "/figures/ch13/ch13-bed-right.png": [
+  110,
+  263
+ ],
+ "/figures/ch13/ch13-bed-sign.png": [
+  73,
+  250
+ ],
+ "/figures/ch13/ch13-cat-facial.png": [
+  470,
+  102
+ ],
+ "/figures/ch13/ch13-cat-handshape.png": [
+  349,
+  109
+ ],
+ "/figures/ch13/ch13-cat-movement.png": [
+  874,
+  118
+ ],
+ "/figures/ch13/ch13-cat-punctuation.png": [
+  816,
+  62
+ ],
+ "/figures/ch13/ch13-cat-unit.png": [
+  226,
+  348
+ ],
+ "/figures/ch13/ch13-classroom-photo.png": [
+  543,
+  349
+ ],
+ "/figures/ch13/ch13-handshape-sequence.png": [
+  454,
+  1553
+ ],
+ "/figures/ch13/ch13-move-alternating.png": [
+  44,
+  33
+ ],
+ "/figures/ch13/ch13-move-fast-emphasis.png": [
+  36,
+  46
+ ],
+ "/figures/ch13/ch13-move-fast.png": [
+  36,
+  21
+ ],
+ "/figures/ch13/ch13-move-relaxed-emphasis.png": [
+  50,
+  49
+ ],
+ "/figures/ch13/ch13-move-relaxed.png": [
+  50,
+  24
+ ],
+ "/figures/ch13/ch13-move-simultaneous.png": [
+  44,
+  19
+ ],
+ "/figures/ch13/ch13-move-slow.png": [
+  111,
+  32
+ ],
+ "/figures/ch13/ch13-move-smooth.png": [
+  111,
+  32
+ ],
+ "/figures/ch13/ch13-move-tense-emphasis.png": [
+  34,
+  32
+ ],
+ "/figures/ch13/ch13-move-tense.png": [
+  33,
+  16
+ ],
+ "/figures/ch13/ch13-move-uneven.png": [
+  68,
+  19
+ ],
+ "/figures/ch13/ch13-unit-column.png": [
+  420,
+  1261
+ ],
+ "/figures/ch14/ch14-asl-perspective.png": [
+  684,
+  1031
+ ],
+ "/figures/ch14/ch14-dynamics-chart.png": [
+  344,
+  1114
+ ],
+ "/figures/ch14/ch14-end-of-sentence.png": [
+  197,
+  52
+ ],
+ "/figures/ch14/ch14-goldilocks.png": [
+  895,
+  1000
+ ],
+ "/figures/ch14/ch14-pause-before-end-of-phrase.png": [
+  196,
+  64
+ ],
+ "/figures/ch14/ch14-pause-before-listing.png": [
+  196,
+  82
+ ],
+ "/figures/ch14/ch14-pause-sub-phrase.png": [
+  170,
+  153
+ ],
+ "/figures/ch14/ch14-pause.png": [
+  199,
+  51
+ ],
+ "/figures/ch14/ch14-questioning-pause.png": [
+  196,
+  167
+ ],
+ "/figures/ch14/ch14-where-house.png": [
+  575,
+  1031
+ ],
+ "/figures/ch15/ch15-curtains-sign.png": [
+  64,
+  66
+ ],
+ "/figures/ch15/ch15-exception-without-circle.png": [
+  429,
+  172
+ ],
+ "/figures/ch15/ch15-good-sign.png": [
+  118,
+  139
+ ],
+ "/figures/ch15/ch15-grid-correct-1.png": [
+  111,
+  100
+ ],
+ "/figures/ch15/ch15-grid-correct-2.png": [
+  62,
+  95
+ ],
+ "/figures/ch15/ch15-grid-correct-3.png": [
+  84,
+  158
+ ],
+ "/figures/ch15/ch15-grid-correct-4.png": [
+  159,
+  138
+ ],
+ "/figures/ch15/ch15-grid-correct-5.png": [
+  69,
+  145
+ ],
+ "/figures/ch15/ch15-grid-incorrect-1.png": [
+  156,
+  80
+ ],
+ "/figures/ch15/ch15-grid-incorrect-2.png": [
+  84,
+  91
+ ],
+ "/figures/ch15/ch15-grid-incorrect-3.png": [
+  86,
+  180
+ ],
+ "/figures/ch15/ch15-grid-incorrect-4.png": [
+  167,
+  162
+ ],
+ "/figures/ch15/ch15-grid-incorrect-5.png": [
+  66,
+  149
+ ],
+ "/figures/ch15/ch15-not-sign.png": [
+  94,
+  137
+ ],
+ "/figures/ch15/ch15-really-sign.png": [
+  98,
+  109
+ ],
+ "/figures/ch15/ch15-rotation-placement.png": [
+  704,
+  328
+ ],
+ "/figures/ch15/ch15-see-sign.png": [
+  49,
+  72
+ ],
+ "/figures/ch15/ch15-step-contact-right.png": [
+  147,
+  160
+ ],
+ "/figures/ch15/ch15-you-sign.png": [
+  20,
+  43
+ ],
+ "/figures/ch17/ch17-visse-casa-handwritten.png": [
+  328,
+  243
+ ],
+ "/figures/ch17/ch17-visse-deber-handwritten.png": [
+  358,
+  339
+ ],
+ "/figures/ch17/ch17-visse-huele-mal-handwritten.png": [
+  564,
+  292
+ ],
+ "/figures/ch17/ch17-visse-la-manana-handwritten.png": [
+  322,
+  219
+ ],
+ "/figures/ch17/ch17-visse-naranja-handwritten.png": [
+  378,
+  253
+ ],
+ "/figures/ch17/ch17-visse-oreja-handwritten.png": [
+  422,
+  261
+ ],
+ "/figures/ch2/ch2-back-of-hand-from-behind-drawing.png": [
+  419,
+  544
+ ],
+ "/figures/ch2/ch2-expressive-viewpoint-drawing.png": [
+  844,
+  977
+ ],
+ "/figures/ch2/ch2-know-left-side-of-head-drawing.png": [
+  553,
+  377
+ ],
+ "/figures/ch2/ch2-know-on-cheek-kevin-photo.png": [
+  364,
+  354
+ ],
+ "/figures/ch2/ch2-know-on-cheek-lucinda-photo.png": [
+  355,
+  357
+ ],
+ "/figures/ch2/ch2-know-right-side-of-head-drawing.png": [
+  553,
+  377
+ ],
+ "/figures/ch2/ch2-palm-of-hand-from-behind-drawing.png": [
+  424,
+  534
+ ],
+ "/figures/ch2/ch2-palm-of-hand-signer-photo.png": [
+  421,
+  413
+ ],
+ "/figures/ch2/ch2-receptive-viewpoint-drawing.png": [
+  844,
+  976
+ ],
+ "/figures/ch2/ch2-side-of-face-head-from-behind-drawing.png": [
+  420,
+  381
+ ],
+ "/figures/ch2/ch2-side-of-face-see-through-face-drawing.png": [
+  141,
+  203
+ ],
+ "/figures/ch2/ch2-side-of-hand-from-behind-drawing.png": [
+  415,
+  544
+ ],
+ "/figures/ch3/ch3-angle-hands-fingers-up-diagram.png": [
+  472,
+  845
+ ],
+ "/figures/ch3/ch3-asl-letter-d-drawing.png": [
+  79,
+  163
+ ],
+ "/figures/ch3/ch3-asl-number-1-drawing.png": [
+  95,
+  183
+ ],
+ "/figures/ch3/ch3-closed-fist-drawing.png": [
+  122,
+  208
+ ],
+ "/figures/ch3/ch3-closed-fist-front-view-back-drawing.png": [
+  149,
+  219
+ ],
+ "/figures/ch3/ch3-closed-fist-front-view-palm-drawing.png": [
+  144,
+  247
+ ],
+ "/figures/ch3/ch3-closed-fist-front-view-side-drawing.png": [
+  152,
+  222
+ ],
+ "/figures/ch3/ch3-closed-fist-top-view-back-drawing.png": [
+  288,
+  339
+ ],
+ "/figures/ch3/ch3-closed-fist-top-view-palm-drawing.png": [
+  288,
+  331
+ ],
+ "/figures/ch3/ch3-closed-fist-top-view-side-drawing.png": [
+  288,
+  339
+ ],
+ "/figures/ch3/ch3-d-hand-front-view-back-drawing.png": [
+  124,
+  277
+ ],
+ "/figures/ch3/ch3-d-hand-front-view-palm-drawing.png": [
+  127,
+  262
+ ],
+ "/figures/ch3/ch3-d-hand-front-view-side-drawing.png": [
+  170,
+  261
+ ],
+ "/figures/ch3/ch3-d-hand-top-view-back-drawing.png": [
+  354,
+  446
+ ],
+ "/figures/ch3/ch3-d-hand-top-view-palm-drawing.png": [
+  355,
+  438
+ ],
+ "/figures/ch3/ch3-d-hand-top-view-side-drawing.png": [
+  354,
+  435
+ ],
+ "/figures/ch3/ch3-fingers-to-side-front-view-photo.png": [
+  299,
+  341
+ ],
+ "/figures/ch3/ch3-fingers-to-side-top-view-photo.png": [
+  296,
+  286
+ ],
+ "/figures/ch3/ch3-fingers-toward-center-diagram.png": [
+  653,
+  1011
+ ],
+ "/figures/ch3/ch3-five-hand-front-view-back-drawing.png": [
+  218,
+  268
+ ],
+ "/figures/ch3/ch3-five-hand-front-view-palm-drawing.png": [
+  230,
+  260
+ ],
+ "/figures/ch3/ch3-five-hand-front-view-side-drawing.png": [
+  163,
+  265
+ ],
+ "/figures/ch3/ch3-five-hand-top-view-back-drawing.png": [
+  360,
+  472
+ ],
+ "/figures/ch3/ch3-five-hand-top-view-palm-drawing.png": [
+  380,
+  449
+ ],
+ "/figures/ch3/ch3-five-hand-top-view-side-drawing.png": [
+  368,
+  469
+ ],
+ "/figures/ch3/ch3-flat-hand-drawing.png": [
+  121,
+  246
+ ],
+ "/figures/ch3/ch3-flat-hand-front-view-back-drawing.png": [
+  138,
+  262
+ ],
+ "/figures/ch3/ch3-flat-hand-front-view-back-photo.png": [
+  246,
+  320
+ ],
+ "/figures/ch3/ch3-flat-hand-front-view-palm-drawing.png": [
+  135,
+  265
+ ],
+ "/figures/ch3/ch3-flat-hand-front-view-palm-photo.png": [
+  246,
+  320
+ ],
+ "/figures/ch3/ch3-flat-hand-front-view-side-drawing.png": [
+  89,
+  276
+ ],
+ "/figures/ch3/ch3-flat-hand-front-view-side-photo.png": [
+  240,
+  309
+ ],
+ "/figures/ch3/ch3-flat-hand-top-view-back-drawing.png": [
+  242,
+  304
+ ],
+ "/figures/ch3/ch3-flat-hand-top-view-back-photo.png": [
+  225,
+  284
+ ],
+ "/figures/ch3/ch3-flat-hand-top-view-palm-drawing.png": [
+  244,
+  316
+ ],
+ "/figures/ch3/ch3-flat-hand-top-view-palm-photo.png": [
+  223,
+  284
+ ],
+ "/figures/ch3/ch3-flat-hand-top-view-side-drawing.png": [
+  242,
+  318
+ ],
+ "/figures/ch3/ch3-flat-hand-top-view-side-photo.png": [
+  216,
+  279
+ ],
+ "/figures/ch3/ch3-floor-plane-heights-diagram.png": [
+  360,
+  458
+ ],
+ "/figures/ch3/ch3-hands-relate-to-center-diagram.png": [
+  587,
+  1154
+ ],
+ "/figures/ch3/ch3-index-hand-front-view-back-drawing.png": [
+  138,
+  295
+ ],
+ "/figures/ch3/ch3-index-hand-front-view-palm-drawing.png": [
+  138,
+  269
+ ],
+ "/figures/ch3/ch3-index-hand-front-view-side-drawing.png": [
+  125,
+  288
+ ],
+ "/figures/ch3/ch3-index-hand-top-view-back-drawing.png": [
+  260,
+  329
+ ],
+ "/figures/ch3/ch3-index-hand-top-view-palm-drawing.png": [
+  259,
+  325
+ ],
+ "/figures/ch3/ch3-index-hand-top-view-side-drawing.png": [
+  262,
+  337
+ ],
+ "/figures/ch3/ch3-open-fist-drawing.png": [
+  122,
+  191
+ ],
+ "/figures/ch3/ch3-open-fist-front-view-back-drawing.png": [
+  148,
+  233
+ ],
+ "/figures/ch3/ch3-open-fist-front-view-palm-drawing.png": [
+  140,
+  215
+ ],
+ "/figures/ch3/ch3-open-fist-front-view-side-drawing.png": [
+  147,
+  212
+ ],
+ "/figures/ch3/ch3-open-fist-top-view-back-drawing.png": [
+  361,
+  424
+ ],
+ "/figures/ch3/ch3-open-fist-top-view-palm-drawing.png": [
+  362,
+  432
+ ],
+ "/figures/ch3/ch3-open-fist-top-view-side-drawing.png": [
+  360,
+  440
+ ],
+ "/figures/ch3/ch3-thumb-hand-side-view-line-symbol.png": [
+  578,
+  384
+ ],
+ "/figures/ch3/ch3-wall-plane-distances-diagram.png": [
+  398,
+  363
+ ],
+ "/figures/ch5/ch5-knuckle-joint-hinge-trill-diagram.png": [
+  240,
+  410
+ ],
+ "/figures/ch5/ch5-middle-joint-squeeze-flick-diagram.png": [
+  277,
+  413
+ ],
+ "/figures/ch6/ch6-ask-question-illustration.png": [
+  290,
+  283
+ ],
+ "/figures/ch6/ch6-ask-question-sign.png": [
+  458,
+  383
+ ],
+ "/figures/ch6/ch6-back-rose.png": [
+  973,
+  624
+ ],
+ "/figures/ch6/ch6-car.png": [
+  601,
+  1239
+ ],
+ "/figures/ch6/ch6-confuse-diag-down.png": [
+  1046,
+  405
+ ],
+ "/figures/ch6/ch6-confuse-diag-up.png": [
+  1012,
+  406
+ ],
+ "/figures/ch6/ch6-diagonal-plane.png": [
+  1116,
+  545
+ ],
+ "/figures/ch6/ch6-disappear-illustration.png": [
+  190,
+  307
+ ],
+ "/figures/ch6/ch6-disappear-sign.png": [
+  385,
+  520
+ ],
+ "/figures/ch6/ch6-down-back.png": [
+  844,
+  425
+ ],
+ "/figures/ch6/ch6-eager-illustration.png": [
+  201,
+  200
+ ],
+ "/figures/ch6/ch6-eager-sign.png": [
+  385,
+  479
+ ],
+ "/figures/ch6/ch6-exam-test-illustration.png": [
+  227,
+  147
+ ],
+ "/figures/ch6/ch6-exam-test-sign.png": [
+  156,
+  141
+ ],
+ "/figures/ch6/ch6-excuse-me-illustration.png": [
+  163,
+  260
+ ],
+ "/figures/ch6/ch6-excuse-me-sign.png": [
+  267,
+  598
+ ],
+ "/figures/ch6/ch6-floor-cindy-1.png": [
+  530,
+  458
+ ],
+ "/figures/ch6/ch6-floor-cindy-2.png": [
+  522,
+  458
+ ],
+ "/figures/ch6/ch6-floor-plane-person.png": [
+  375,
+  906
+ ],
+ "/figures/ch6/ch6-floor-plane-rose.png": [
+  232,
+  219
+ ],
+ "/figures/ch6/ch6-follow-sign.png": [
+  81,
+  212
+ ],
+ "/figures/ch6/ch6-forward-back-diagonal.png": [
+  1129,
+  588
+ ],
+ "/figures/ch6/ch6-forward-rose.png": [
+  1032,
+  606
+ ],
+ "/figures/ch6/ch6-hello-illustration.png": [
+  302,
+  273
+ ],
+ "/figures/ch6/ch6-hello-sign.png": [
+  472,
+  306
+ ],
+ "/figures/ch6/ch6-house-illustration.png": [
+  258,
+  146
+ ],
+ "/figures/ch6/ch6-house-sign.png": [
+  591,
+  371
+ ],
+ "/figures/ch6/ch6-left-hand.png": [
+  1104,
+  602
+ ],
+ "/figures/ch6/ch6-monthly-illustration.png": [
+  230,
+  180
+ ],
+ "/figures/ch6/ch6-monthly-sign.png": [
+  251,
+  547
+ ],
+ "/figures/ch6/ch6-nothing-illustration.png": [
+  82,
+  234
+ ],
+ "/figures/ch6/ch6-nothing-sign.png": [
+  438,
+  249
+ ],
+ "/figures/ch6/ch6-plan-sign.png": [
+  194,
+  68
+ ],
+ "/figures/ch6/ch6-planes-floor-room-arrows.png": [
+  1036,
+  685
+ ],
+ "/figures/ch6/ch6-planes-floor-room.png": [
+  1033,
+  667
+ ],
+ "/figures/ch6/ch6-planes-wall-room-arrows.png": [
+  973,
+  603
+ ],
+ "/figures/ch6/ch6-planes-wall-room.png": [
+  974,
+  608
+ ],
+ "/figures/ch6/ch6-right-hand.png": [
+  1093,
+  616
+ ],
+ "/figures/ch6/ch6-rocketship.png": [
+  643,
+  908
+ ],
+ "/figures/ch6/ch6-side.png": [
+  1169,
+  431
+ ],
+ "/figures/ch6/ch6-signing-space.png": [
+  547,
+  1087
+ ],
+ "/figures/ch6/ch6-square-illustration.png": [
+  312,
+  134
+ ],
+ "/figures/ch6/ch6-square-sign.png": [
+  594,
+  335
+ ],
+ "/figures/ch6/ch6-system-illustration.png": [
+  212,
+  141
+ ],
+ "/figures/ch6/ch6-system-sign.png": [
+  119,
+  105
+ ],
+ "/figures/ch6/ch6-up-down-rose.png": [
+  1057,
+  1291
+ ],
+ "/figures/ch6/ch6-up-forward.png": [
+  645,
+  432
+ ],
+ "/figures/ch6/ch6-wall-kevin-1.png": [
+  531,
+  467
+ ],
+ "/figures/ch6/ch6-wall-kevin-2.png": [
+  530,
+  463
+ ],
+ "/figures/ch6/ch6-wall-plane-person.png": [
+  300,
+  953
+ ],
+ "/figures/ch6/ch6-wall-plane-rose.png": [
+  231,
+  205
+ ],
+ "/figures/ch7/ch7-across-sign.png": [
+  103,
+  93
+ ],
+ "/figures/ch7/ch7-allow-sign.png": [
+  123,
+  187
+ ],
+ "/figures/ch7/ch7-announce-sign.png": [
+  198,
+  132
+ ],
+ "/figures/ch7/ch7-area-sign.png": [
+  119,
+  106
+ ],
+ "/figures/ch7/ch7-but-illustration.png": [
+  300,
+  168
+ ],
+ "/figures/ch7/ch7-but-sign.png": [
+  300,
+  143
+ ],
+ "/figures/ch7/ch7-curved-movement-signing-photo-1.png": [
+  578,
+  436
+ ],
+ "/figures/ch7/ch7-curved-movement-signing-photo-2.png": [
+  578,
+  435
+ ],
+ "/figures/ch7/ch7-drive-illustration.png": [
+  325,
+  168
+ ],
+ "/figures/ch7/ch7-drive-sign.png": [
+  325,
+  143
+ ],
+ "/figures/ch7/ch7-grandmother-sign.png": [
+  155,
+  130
+ ],
+ "/figures/ch7/ch7-shape-illustration.png": [
+  325,
+  200
+ ],
+ "/figures/ch7/ch7-shape-sign.png": [
+  325,
+  180
+ ],
+ "/figures/ch7/ch7-spaghetti-illustration.png": [
+  300,
+  200
+ ],
+ "/figures/ch7/ch7-spaghetti-sign.png": [
+  300,
+  180
+ ],
+ "/figures/ch7/ch7-us-sign.png": [
+  141,
+  90
+ ],
+ "/figures/ch7/ch7-we-sign.png": [
+  161,
+  73
+ ],
+ "/figures/ch7/ch7-workshop-sign.png": [
+  201,
+  170
+ ],
+ "/figures/ch8/ch8-apple-sign.png": [
+  173,
+  85
+ ],
+ "/figures/ch8/ch8-basketball-sign.png": [
+  154,
+  178
+ ],
+ "/figures/ch8/ch8-begin-sign.png": [
+  118,
+  109
+ ],
+ "/figures/ch8/ch8-blue-sign.png": [
+  48,
+  109
+ ],
+ "/figures/ch8/ch8-chat-sign.png": [
+  179,
+  103
+ ],
+ "/figures/ch8/ch8-class-sign.png": [
+  96,
+  121
+ ],
+ "/figures/ch8/ch8-dead-sign.png": [
+  124,
+  127
+ ],
+ "/figures/ch8/ch8-finish-sign.png": [
+  147,
+  135
+ ],
+ "/figures/ch8/ch8-flag-sign.png": [
+  125,
+  142
+ ],
+ "/figures/ch8/ch8-happen-sign.png": [
+  111,
+  129
+ ],
+ "/figures/ch8/ch8-third-sign.png": [
+  53,
+  114
+ ],
+ "/figures/ch8/ch8-yes-yes-sign.png": [
+  51,
+  76
+ ],
+ "/figures/ch8/forearm-side-5.png": [
+  171,
+  102
+ ],
+ "/figures/ch9/ch9-who-2-sign.png": [
+  153,
+  161
+ ],
+ "/figures/ch9/ch9-who-3-sign.png": [
+  125,
+  153
+ ],
+ "/figures/contact/between-america-illustration.png": [
+  309,
+  223
+ ],
+ "/figures/contact/between-america-sign.png": [
+  132,
+  123
+ ],
+ "/figures/contact/between-disappear-illustration.png": [
+  198,
+  324
+ ],
+ "/figures/contact/between-disappear-sign.png": [
+  85,
+  185
+ ],
+ "/figures/contact/brush-easy-sign.png": [
+  170,
+  216
+ ],
+ "/figures/contact/brush-excuse-me-2-sign.png": [
+  226,
+  204
+ ],
+ "/figures/contact/brush-excuse-me-illustration.png": [
+  169,
+  271
+ ],
+ "/figures/contact/brush-excuse-me-sign.png": [
+  120,
+  89
+ ],
+ "/figures/contact/brush-monthly-2-sign.png": [
+  204,
+  212
+ ],
+ "/figures/contact/brush-monthly-illustration.png": [
+  240,
+  188
+ ],
+ "/figures/contact/brush-monthly-sign.png": [
+  105,
+  109
+ ],
+ "/figures/contact/circular-chocolate-illustration.png": [
+  186,
+  149
+ ],
+ "/figures/contact/circular-chocolate-sign.png": [
+  85,
+  69
+ ],
+ "/figures/contact/circular-coffee-illustration.png": [
+  179,
+  171
+ ],
+ "/figures/contact/circular-coffee-sign.png": [
+  65,
+  63
+ ],
+ "/figures/contact/dating-sign.png": [
+  172,
+  232
+ ],
+ "/figures/contact/deaf-sign.png": [
+  272,
+  228
+ ],
+ "/figures/contact/grasp-congratulations-illustration.png": [
+  161,
+  231
+ ],
+ "/figures/contact/grasp-congratulations-sign.png": [
+  59,
+  123
+ ],
+ "/figures/contact/grasp-earring-illustration.png": [
+  189,
+  265
+ ],
+ "/figures/contact/grasp-earring-sign.png": [
+  150,
+  92
+ ],
+ "/figures/contact/more-illustration.png": [
+  291,
+  180
+ ],
+ "/figures/contact/more-sign.png": [
+  113,
+  68
+ ],
+ "/figures/contact/rub-coffee-sign.png": [
+  154,
+  141
+ ],
+ "/figures/contact/rub-temperature-sign.png": [
+  198,
+  180
+ ],
+ "/figures/contact/school-illustration.png": [
+  192,
+  217
+ ],
+ "/figures/contact/school-sign.png": [
+  61,
+  99
+ ],
+ "/figures/contact/straight-eager-illustration.png": [
+  211,
+  209
+ ],
+ "/figures/contact/straight-eager-sign.png": [
+  153,
+  123
+ ],
+ "/figures/contact/straight-nice-illustration.png": [
+  218,
+  201
+ ],
+ "/figures/contact/straight-nice-sign.png": [
+  91,
+  117
+ ],
+ "/figures/contact/strike-clap-illustration.png": [
+  191,
+  211
+ ],
+ "/figures/contact/strike-clap-sign.png": [
+  66,
+  91
+ ],
+ "/figures/contact/strike-hit-illustration.png": [
+  200,
+  240
+ ],
+ "/figures/contact/strike-hit-sign.png": [
+  109,
+  86
+ ],
+ "/figures/finger/finger-boy-illustration.png": [
+  238,
+  312
+ ],
+ "/figures/finger/finger-boy-sign.png": [
+  133,
+  91
+ ],
+ "/figures/finger/finger-eleven-illustration.png": [
+  127,
+  278
+ ],
+ "/figures/finger/finger-eleven-sign.png": [
+  55,
+  87
+ ],
+ "/figures/finger/finger-fingerspell-illustration.png": [
+  206,
+  212
+ ],
+ "/figures/finger/finger-fingerspell-sign.png": [
+  123,
+  99
+ ],
+ "/figures/finger/finger-goodbye-illustration.png": [
+  164,
+  292
+ ],
+ "/figures/finger/finger-goodbye-sign.png": [
+  64,
+  77
+ ],
+ "/figures/finger/finger-huh-illustration.png": [
+  116,
+  195
+ ],
+ "/figures/finger/finger-huh-sign.png": [
+  66,
+  85
+ ],
+ "/figures/finger/finger-milk-illustration.png": [
+  174,
+  184
+ ],
+ "/figures/finger/finger-milk-sign.png": [
+  46,
+  65
+ ],
+ "/figures/finger/finger-send-illustration.png": [
+  232,
+  261
+ ],
+ "/figures/finger/finger-send-send-illustration.png": [
+  232,
+  269
+ ],
+ "/figures/finger/finger-send-send-sign.png": [
+  103,
+  81
+ ],
+ "/figures/finger/finger-send-sign.png": [
+  84,
+  85
+ ],
+ "/figures/finger/finger-twenty-illustration.png": [
+  216,
+  230
+ ],
+ "/figures/finger/finger-twenty-sign.png": [
+  81,
+  68
+ ],
+ "/figures/finger/finger-typing-illustration.png": [
+  252,
+  222
+ ],
+ "/figures/finger/finger-typing-sign.png": [
+  149,
+  101
+ ],
+ "/figures/finger/finger-understand-illustration.png": [
+  168,
+  333
+ ],
+ "/figures/finger/finger-understand-sign.png": [
+  125,
+  139
+ ],
+ "/figures/finger/finger-why-illustration.png": [
+  208,
+  338
+ ],
+ "/figures/finger/finger-why-sign.png": [
+  126,
+  101
+ ],
+ "/figures/finger/seq-closes.png": [
+  114,
+  118
+ ],
+ "/figures/finger/seq-few.png": [
+  184,
+  96
+ ],
+ "/figures/finger/seq-name-sign.png": [
+  296,
+  154
+ ]
+}

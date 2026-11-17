@@ -1,26 +1,14 @@
 import { useState, type CSSProperties } from "react";
 import { HAND_GROUPS, type HandExample, type HandGroup } from "../lib/handGroups";
-import { asset } from "../lib/asset";
 import { SgnwSign, SgnwSymbol } from "./Sgnw";
 
-const ART = asset("/docling-out/sw0116-Lessons-SignWriting_artifacts");
-
 function ExampleCell({ example }: { example: HandExample }) {
-  if (example.placeholder) {
+  if (!example.sign) {
     return <li className="hand-groups-examples__placeholder" aria-hidden="true" />;
   }
-  if (example.sign) {
-    return (
-      <li>
-        <SgnwSign sign={example.sign} video={example.video} size={36} />
-        <figcaption>{example.word}</figcaption>
-      </li>
-    );
-  }
-  const src = `${ART}/${example.file}`;
   return (
     <li>
-      <img src={src} alt={example.word} loading="lazy" />
+      <SgnwSign sign={example.sign} video={example.video} size={36} />
       <figcaption>{example.word}</figcaption>
     </li>
   );

@@ -15,7 +15,7 @@ exercise scoring, multi-module curriculum, etc.
 |---|---|
 | Runtime / pkg mgr | **Bun** — never npm/yarn. `bunx` instead of `npx`. |
 | Build | **Vite 7** + `@vitejs/plugin-react`, **React 19** |
-| Routing | None. `App.tsx` renders all 15 chapters on one page; the TOC uses `#chapter-N` hash anchors. |
+| Routing | None. `App.tsx` renders every chapter on one page (each in a `<section class="chapter">`); the TOC uses `#chapter-N` hash anchors. |
 | Styling | Plain CSS in `src/styles.css` (no Tailwind). |
 | 3D | **three** + `@react-three/fiber` + `@react-three/drei` (hand viewer, sign-space viewers). |
 | SignWriting | `@sutton-signwriting/core` (FSW↔SWU) + `@sutton-signwriting/sgnw-components` (web components). |
@@ -40,8 +40,8 @@ which serves at `/lessons-in-signwriting/`.
 
 ## What's in the repo
 
-- `src/App.tsx` — renders `<Sidebar>`, all `Ch*` chapters in order, and (dev
-  only) the source-PDF side panel.
+- `src/App.tsx` — renders `<Sidebar>`, the sticky `<ReadingBar>`, all `Ch*`
+  chapters in order, and (dev only) the source-PDF side panel.
 - `src/chapters/Ch*.tsx` + `registry.ts` — one component per chapter; the
   registry drives the TOC.
 - `src/components/` — `Figure`, `SignFigure`, `Sgnw` (the `<SgnwSymbol>` /
@@ -56,9 +56,11 @@ which serves at `/lessons-in-signwriting/`.
 - `public/figures/` cropped figures · `public/videos/` whatsthatsign clips +
   name signs · `public/models/` avatar GLBs · `public/hands/` 3D-hand photos ·
   `public/vendor/sgnw-components/` the Stencil bundle + Sutton TTFs ·
-  `public/pdfjs/` the source-PDF viewer · `public/docling-out` → symlink to the
-  `sw0116-Lessons-SignWriting_artifacts/` extraction (hash-named images, served
-  at `/docling-out/…`).
+  `public/pdfjs/` the source-PDF viewer · `public/docs/visse/` the VisSE corpus
+  annotation guides + its README/LICENSE (CC BY-SA 4.0).
+- `docling-out/` (repo root) — the raw docling extraction, hash-named. Not
+  served; only `scripts/build_*.py` read it. Anything the site shows lives in
+  `public/figures/chN/` as `chN-<what>-<kind>.png`.
 - `scripts/` — Python extraction/build pipeline (`.venv` has PIL/numpy/scipy).
 
 ## Asset paths & the GitHub Pages sub-path
@@ -70,6 +72,26 @@ The site is served from a sub-path, so **every public asset URL must go through
 consts already do this — match that when adding new `<img>`/`<video>`/`useGLTF`
 references. Vite `base` = `process.env.VITE_BASE ?? "/"`; the deploy workflow
 sets `/lessons-in-signwriting/`.
+
+## Images
+
+`Figure` and `SignFigure` take root-relative `/figures/…` paths, lazy-load, and
+set intrinsic `width`/`height` from `src/content/image-sizes.generated.json` so
+the page doesn't shift as images arrive (anchors and scroll restoration depend
+on that). After adding or re-cropping a figure run
+`bun scripts/build_image_sizes.mjs`. Every image needs a real `alt`; game
+stimuli use a neutral one that doesn't give away the answer.
+
+## Page chrome
+
+- **Reading bar** (`ReadingBar` + `lib/currentHeading.ts`) — sticky bar showing
+  the current chapter › section. Other sticky elements offset by `--bar-h`.
+- **TOC** (`Sidebar` + `lib/tocDrawer.ts`) — sticky sidebar above 900px; below
+  it the same element is a swipeable drawer (manual popover + scroll-snap)
+  opened from the bar's menu button.
+- `.scroll-x` — wrap anything wider than a phone (tables, long signs) in it.
+- Don't put `content-visibility: auto` on chapters: it breaks scroll
+  restoration and risks find-in-page and print.
 
 ## Dev vs release (`AUTHORING`)
 
@@ -299,6 +321,14 @@ config, not a component). Both sample uniformly over the answer set.
   `DYNAMICS_GAME` and `PUNCTUATION_GAME` exist but are **currently unwired** —
   Ch13/Ch14 aren't content-ready; re-add `<NameTheSymbol game={…} />` when they
   are.
+
+## Chapter 17 — Writing by Hand
+
+`Ch17Handwriting` goes beyond the book: it explains printing vs handwriting vs
+shorthand (from signwriting.org/lessons/cursive), shows six handwritten samples
+from the VisSE corpus (`public/figures/ch17/`, boxes in
+`src/content/visse-samples.json`), and proposes a lesson plan. It is
+deliberately conceptual: no drills are built yet.
 
 ### Rootshape mapping
 

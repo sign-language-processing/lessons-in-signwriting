@@ -63,6 +63,7 @@ export function YouTubeVideo({
   return (
     <figure className={className} style={{ margin: "1.5em 0", ...style }}>
       <div
+        data-no-print
         style={{
           position: "relative",
           paddingBottom: "56.25%",
@@ -75,6 +76,7 @@ export function YouTubeVideo({
         <iframe
           src={`https://www.youtube.com/embed/${videoId}`}
           title={title}
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           style={{
@@ -97,10 +99,14 @@ export function YouTubeVideo({
         }}
       >
         <strong>{title}</strong>
+        <a className="yt-print-link" href={`https://youtu.be/${videoId}`}>
+          Video: youtu.be/{videoId}
+        </a>
         {credits && (
           <button
             type="button"
             onClick={() => setOpen("credits")}
+            data-no-print
             style={buttonStyle}
           >
             Credits
@@ -110,6 +116,7 @@ export function YouTubeVideo({
           <button
             type="button"
             onClick={() => setOpen("transcript")}
+            data-no-print
             style={buttonStyle}
           >
             Transcript

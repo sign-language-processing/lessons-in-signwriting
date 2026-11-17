@@ -6,13 +6,12 @@ import { recordAttempt } from "../lib/gameStats";
 import { shuffle } from "../lib/practiceHands";
 
 const GAME_ID = "basic-handshapes";
-const ARTIFACTS = "/docling-out/sw0116-Lessons-SignWriting_artifacts";
 const WRONG_FLASH_MS = 700;
 
 const PAIRS = [
-  { id: 0, name: "Closed Fist", symbol: "񆄡", photo: "image_000078_1e6269e098684a67d7a642e2a90844457f8f25909103a3389683082899a59853.png" },
-  { id: 1, name: "Open Fist", symbol: "񂱁", photo: "image_000079_735614923830a79c56e968d735bd3e8f3341b61cfb936b452dd734382c80ed62.png" },
-  { id: 2, name: "Flat Hand", symbol: "񂇁", photo: "image_000080_74ae1ac7d6eb32c7ee94f26bf4053e4599830738da157ad26acffa50e377950b.png" },
+  { id: 0, name: "Closed Fist", symbol: "񆄡", photo: "/figures/ch3/ch3-closed-fist-drawing.png" },
+  { id: 1, name: "Open Fist", symbol: "񂱁", photo: "/figures/ch3/ch3-open-fist-drawing.png" },
+  { id: 2, name: "Flat Hand", symbol: "񂇁", photo: "/figures/ch3/ch3-flat-hand-drawing.png" },
 ];
 
 type Side = "symbol" | "photo";
@@ -139,7 +138,7 @@ export function BasicHandshapesGame() {
                     disabled={matched.has(id) || Boolean(wrong)}
                     onClick={() => tap("photo", id)}
                   >
-                    <img src={asset(`${ARTIFACTS}/${pair.photo}`)} alt="" />
+                    <img src={asset(pair.photo)} alt={`Drawing of a ${pair.name}`} />
                   </button>
                 );
               })}

@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { asset } from "../lib/asset";
-import { handImageFor, symbolToKey } from "../lib/handImage";
+import { handImageFor, symbolToKey, handshapeLabel } from "../lib/handImage";
 import { exampleForSymbol } from "../lib/symbolExamples";
 import { useSymbolDialog } from "./SymbolDialogContext";
 
@@ -151,7 +151,7 @@ export function SgnwSymbol({
       {placement !== "hidden" && handImage && (
         <img
           src={asset(handImage)}
-          alt=""
+          alt={`Photo of the ${handshapeLabel(symbol)}`}
           style={{
             ...POPOVER_BOX,
             ...popoverPosition,

@@ -15,6 +15,7 @@ export const CHAPTERS = [
   { id: "chapter-14", title: "Punctuation" },
   { id: "chapter-15", title: "Writing Signs" },
   { id: "chapter-16", title: "Practice" },
+  { id: "chapter-17", title: "Writing by Hand" },
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];

@@ -89,10 +89,8 @@ function CurveList({ items }: { items: CurveItem[] }) {
 }
 
 const IMG = {
-  coverPhoto1:
-    "image_000304_277921798e594fee5105e61291bb89964d19a6d0ba37235f5c5053afc3f9c0f8.png",
-  coverPhoto2:
-    "image_000305_139d567fcee0f977aed460d419f1210f523b617a976501c8f71fd4e55020caff.png",
+  coverPhoto1: "/figures/ch7/ch7-curved-movement-signing-photo-1.png",
+  coverPhoto2: "/figures/ch7/ch7-curved-movement-signing-photo-2.png",
 };
 
 export function Ch7CurvedMovement() {
@@ -102,10 +100,16 @@ export function Ch7CurvedMovement() {
 
       <Row>
         <Col>
-          <Figure src={IMG.coverPhoto1} />
+          <Figure
+            src={IMG.coverPhoto1}
+            alt="Photo of Lucinda O'Grady Batch signing with both hands raised in front of her, first of two frames"
+          />
         </Col>
         <Col>
-          <Figure src={IMG.coverPhoto2} />
+          <Figure
+            src={IMG.coverPhoto2}
+            alt="Photo of Lucinda O'Grady Batch signing with both hands raised in front of her, second of two frames"
+          />
         </Col>
       </Row>
 

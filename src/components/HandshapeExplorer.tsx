@@ -3,100 +3,19 @@ import { asset } from "../lib/asset";
 import { fillVariants, symbolToKey } from "../lib/handImage";
 import { SgnwSymbol } from "./Sgnw";
 
-const ART = asset("/docling-out/sw0116-Lessons-SignWriting_artifacts");
-
 type Shape = {
   name: string;
   symbol: string;
-  wallPhotos: [string, string, string];
-  floorPhotos: [string, string, string];
+  slug: string;
 };
 
 const SHAPES: Shape[] = [
-  {
-    name: "Index Hand",
-    symbol: "񀀁",
-    wallPhotos: [
-      "page_index_front_r1_photo.png",
-      "page_index_front_r2_photo.png",
-      "page_index_front_r3_photo.png",
-    ],
-    floorPhotos: [
-      "page_index_top_r1_photo.png",
-      "page_index_top_r2_photo.png",
-      "page_index_top_r3_photo.png",
-    ],
-  },
-  {
-    name: "Closed Fist",
-    symbol: "񆄡",
-    wallPhotos: [
-      "page_closed_fist_front_r1_photo.png",
-      "page_closed_fist_front_r2_photo.png",
-      "page_closed_fist_front_r3_photo.png",
-    ],
-    floorPhotos: [
-      "page_closed_fist_top_r1_photo.png",
-      "page_closed_fist_top_r2_photo.png",
-      "page_closed_fist_top_r3_photo.png",
-    ],
-  },
-  {
-    name: "D-Hand",
-    symbol: "񀁡",
-    wallPhotos: [
-      "page_open_index_front_r1_photo.png",
-      "page_open_index_front_r2_photo.png",
-      "page_open_index_front_r3_photo.png",
-    ],
-    floorPhotos: [
-      "page_open_index_top_r1_photo.png",
-      "page_open_index_top_r2_photo.png",
-      "page_open_index_top_r3_photo.png",
-    ],
-  },
-  {
-    name: "Open Fist",
-    symbol: "񂱁",
-    wallPhotos: [
-      "image_000106_248a79acc2c7a50b27d5f7ce14cabc426ae536c8795206416c35256e12ee3210.png",
-      "image_000107_0c06861530e4302ea4ca0c7988c975719561193a8c46569990ca8909a6e2b5eb.png",
-      "image_000108_8ca632426902a7dfda53dad01b748defaf779305d26905632d9286dacbd7994d.png",
-    ],
-    floorPhotos: [
-      "page_open_fist_top_r1_photo.png",
-      "page_open_fist_top_r2_photo.png",
-      "page_open_fist_top_r3_photo.png",
-    ],
-  },
-  {
-    name: "5-Hand",
-    symbol: "񁲁",
-    wallPhotos: [
-      "image_000113_5692d96a37b0919f4c111ed5ab43063c2d0c03cfb9aa4138b7ff79da3c5e6f1c.png",
-      "image_000114_160bbde34ccc6251bb7d9bd252b122e99df665677f8081984835487313a5c54b.png",
-      "image_000115_ec946a4fc80a80f03afd07c55a2a852bde66593b1118cf6454d72914d27d7824.png",
-    ],
-    floorPhotos: [
-      "page_five_hand_top_r1_photo.png",
-      "page_five_hand_top_r2_photo.png",
-      "page_five_hand_top_r3_photo.png",
-    ],
-  },
-  {
-    name: "Flat Hand",
-    symbol: "񂇁",
-    wallPhotos: [
-      "image_000120_9484a4d3ced72795fa4ede63ef4a37378a3bfbd1caecc48bf5a2b2076671a331.png",
-      "image_000121_f63c3b2e012598f02f465ea93e1c3380d1c1ec926f4a48aac560cefda9c8cbb4.png",
-      "image_000122_b17bbb946e4fc796e26b1230e39659a8cd369dc2d436ef99b15416a0ffa38655.png",
-    ],
-    floorPhotos: [
-      "page_flat_hand_top_r1_photo.png",
-      "page_flat_hand_top_r2_photo.png",
-      "page_flat_hand_top_r3_photo.png",
-    ],
-  },
+  { name: "Index Hand", symbol: "񀀁", slug: "index-hand" },
+  { name: "Closed Fist", symbol: "񆄡", slug: "closed-fist" },
+  { name: "D-Hand", symbol: "񀁡", slug: "d-hand" },
+  { name: "Open Fist", symbol: "񂱁", slug: "open-fist" },
+  { name: "5-Hand", symbol: "񁲁", slug: "five-hand" },
+  { name: "Flat Hand", symbol: "񂇁", slug: "flat-hand" },
 ];
 
 type Plane = "wall" | "floor";
@@ -106,12 +25,15 @@ const PLANE_LABEL: Record<Plane, string> = {
   floor: "Floor Plane",
 };
 
+const PLANE_VIEW: Record<Plane, string> = { wall: "front", floor: "top" };
+const FACINGS = ["palm", "side", "back"];
+
 function ShapePanel({ shape, plane }: { shape: Shape; plane: Plane }) {
   const key = symbolToKey(shape.symbol);
   const variants = key ? fillVariants(key) : [];
   const planeVariants =
     plane === "wall" ? variants.slice(0, 3) : variants.slice(3, 6);
-  const photos = plane === "wall" ? shape.wallPhotos : shape.floorPhotos;
+  const view = PLANE_VIEW[plane];
   return (
     <div
       style={{
@@ -126,8 +48,10 @@ function ShapePanel({ shape, plane }: { shape: Shape; plane: Plane }) {
         <Fragment key={v.key}>
           <SgnwSymbol symbol={v.swu} />
           <img
-            src={`${ART}/${photos[i]}`}
-            alt=""
+            src={asset(
+              `/figures/ch3/ch3-${shape.slug}-${view}-view-${FACINGS[i]}-drawing.png`,
+            )}
+            alt={`Drawing of the ${shape.name} from the ${view} view, showing the ${FACINGS[i]} of the hand`}
             style={{ maxHeight: 180, width: "auto" }}
           />
         </Fragment>

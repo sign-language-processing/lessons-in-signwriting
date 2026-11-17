@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { asset } from "../lib/asset";
-import { handImageForRotation } from "../lib/handImage";
+import { handImageForRotation, handshapeLabel } from "../lib/handImage";
 import { SgnwSymbol } from "./Sgnw";
 
 const BASE = asset("/textbook/heel-views");
@@ -53,8 +53,16 @@ export function HeelViewTable({ rows }: { rows: HeelRow[] }) {
       {rows.map((r) => (
         <Fragment key={r.photo}>
           <div className="heel-table__photos">
-            <img src={`${BASE}/${r.photo}`} alt="" />
-            {r.altPhoto ? <img src={`${BASE}/${r.altPhoto}`} alt="" /> : null}
+            <img
+              src={`${BASE}/${r.photo}`}
+              alt={`Photo from behind a signer reaching forward, arm parallel with the floor: ${handshapeLabel(r.symbolR)}`}
+            />
+            {r.altPhoto ? (
+              <img
+                src={`${BASE}/${r.altPhoto}`}
+                alt={`The same ${handshapeLabel(r.symbolR)} photographed from above`}
+              />
+            ) : null}
           </div>
           <Sym value={r.symbolL} alt="Heel of Hand Wrist View symbol" rotationView />
           <Sym value={r.symbolR} alt="Top View symbol" />

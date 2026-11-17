@@ -76,7 +76,7 @@ export function OrientationFillGame() {
             </p>
 
             <div className="rootshape-stimulus">
-              <img src={asset(round.photo)} alt="" />
+              <img src={asset(round.photo)} alt="Photo of the hand to identify" />
             </div>
 
             <div className="rootshape-options rootshape-options--three">

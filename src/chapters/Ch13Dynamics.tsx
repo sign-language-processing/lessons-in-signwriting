@@ -34,14 +34,17 @@ const MOVEMENT_SYMBOLS = [
 const BED_PLACEMENTS = [
   {
     slug: "ch13-bed-left",
+    alt: "SignWriting of the bed classifier placed to the left of the facial expression",
     body: "This bed is placed to the left side. It is established in the left space, to the left of the facial expression. The lips tense as the classifier is placed in space.",
   },
   {
     slug: "ch13-bed-center",
+    alt: "SignWriting of the bed classifier placed directly under the facial expression",
     body: "This bed is placed in the center. It is established in the center space, directly under the facial expression. The lips tense as the classifier is placed in space.",
   },
   {
     slug: "ch13-bed-right",
+    alt: "SignWriting of the bed classifier placed to the right of the facial expression",
     body: "This bed is placed to the right side. It is established in the right space, to the right of the facial expression. The lips tense as the classifier is placed in space.",
   },
 ];
@@ -52,6 +55,7 @@ export function Ch13Dynamics() {
       <h2 id="chapter-13">Chapter 13 — Dynamics</h2>
       <Figure
         src={`${FIG}/ch13-classroom-photo.png`}
+        alt="Photo of two people seated at a whiteboard covered with SignWriting symbols, one of them pointing at it"
         caption="Dynamics symbols mark the speed, timing and quality of movement, handshapes, faces and whole phrases."
       />
 
@@ -63,14 +67,20 @@ export function Ch13Dynamics() {
             movement arrows. They indicate movement that is fast, slow, smooth,
             tense, relaxed, simultaneous, alternating, and uneven-alternating.
           </p>
-          <Figure src={`${FIG}/ch13-cat-movement.png`} />
+          <Figure
+            src={`${FIG}/ch13-cat-movement.png`}
+            alt="Examples of Movement Dynamics symbols written beside movement arrows"
+          />
         </li>
         <li>
           <p>
             <strong>Handshape Dynamics</strong> mark <strong>classifiers</strong>.
             They mark a hand that is held in one place for a long time.
           </p>
-          <Figure src={`${FIG}/ch13-cat-handshape.png`} />
+          <Figure
+            src={`${FIG}/ch13-cat-handshape.png`}
+            alt="Examples of Handshape Dynamics: hand symbols with a tense mark written beneath them"
+          />
         </li>
         <li>
           <p>
@@ -78,14 +88,20 @@ export function Ch13Dynamics() {
             muscles. The Tense Symbol is used for lips that press together, for
             raised cheeks, and for squeezed eyes.
           </p>
-          <Figure src={`${FIG}/ch13-cat-facial.png`} />
+          <Figure
+            src={`${FIG}/ch13-cat-facial.png`}
+            alt="Examples of Facial Dynamics: face circles with tense marks at the eyes, cheek and mouth"
+          />
         </li>
         <li>
           <p>
             <strong>Punctuation Dynamics</strong> show the speed, timing and
             quality of entire phrases and sentences.
           </p>
-          <Figure src={`${FIG}/ch13-cat-punctuation.png`} />
+          <Figure
+            src={`${FIG}/ch13-cat-punctuation.png`}
+            alt="Examples of Punctuation Dynamics: punctuation lines with a dynamics mark above each"
+          />
         </li>
         <li>
           <p>
@@ -93,7 +109,10 @@ export function Ch13Dynamics() {
             a whole group of signs. The Unit-Connecting Line is used to show one
             facial expression influencing several signs.
           </p>
-          <Figure src={`${FIG}/ch13-cat-unit.png`} />
+          <Figure
+            src={`${FIG}/ch13-cat-unit.png`}
+            alt="Example of Unit Dynamics: a grey Unit-Connecting Line beside a facial expression that applies to the sign below it"
+          />
         </li>
       </ol>
 
@@ -104,7 +123,7 @@ export function Ch13Dynamics() {
             <img
               className="dyn-list__symbol"
               src={`${FIG}/ch13-move-${symbol.slug}.png`}
-              alt=""
+              alt={`SignWriting symbol for ${symbol.title}`}
             />
             <div className="dyn-list__text">
               <dt>{symbol.title}</dt>
@@ -150,7 +169,10 @@ export function Ch13Dynamics() {
           </p>
         </div>
         <div>
-          <Figure src={`${FIG}/ch13-handshape-sequence.png`} />
+          <Figure
+            src={`${FIG}/ch13-handshape-sequence.png`}
+            alt="The Goldilocks porridge passage written in a vertical SignWriting column, with lines pointing out the classifier handshapes"
+          />
         </div>
       </Row>
 
@@ -171,7 +193,7 @@ export function Ch13Dynamics() {
       <Row>
         {BED_PLACEMENTS.map((placement) => (
           <div key={placement.slug}>
-            <Figure src={`${FIG}/${placement.slug}.png`} />
+            <Figure src={`${FIG}/${placement.slug}.png`} alt={placement.alt} />
             <p>{placement.body}</p>
           </div>
         ))}
@@ -225,7 +247,10 @@ export function Ch13Dynamics() {
           </p>
         </div>
         <div>
-          <Figure src={`${FIG}/ch13-unit-column.png`} />
+          <Figure
+            src={`${FIG}/ch13-unit-column.png`}
+            alt="The same SignWriting column with a grey Unit-Connecting Line bracketing the signs that share the first facial expression"
+          />
         </div>
       </Row>
     </>
